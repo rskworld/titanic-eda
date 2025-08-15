@@ -1,0 +1,188 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "titanic-eda"
+version = "0.1.0"
+description = "Exploratory Data Analysis of the Titanic dataset"
+readme = "README.md"
+authors = [
+    {name = "Molla Samser", email = "help@rskworld.in"},
+]
+license = {text = "MIT"}
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Operating System :: OS Independent",
+]
+requires-python = ">=3.7"
+dependencies = [
+    "pandas>=1.0.0",
+    "numpy>=1.18.0",
+    "matplotlib>=3.2.0",
+    "seaborn>=0.10.0",
+    "plotly>=4.9.0",
+    "scikit-learn>=0.22.0",
+    "jupyter>=1.0.0",
+    "nbformat>=5.0.0",
+    "requests>=2.25.0",
+    "tqdm>=4.50.0",
+    "joblib>=0.17.0",
+    "scipy>=1.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0.0",
+    "pytest-cov>=2.8.0",
+    "black>=21.9b0",
+    "isort>=5.9.3",
+    "mypy>=0.910",
+    "flake8>=3.9.2",
+    "pre-commit>=2.15.0",
+    "twine>=3.4.2",
+    "wheel>=0.37.0",
+    "setuptools>=58.0.0",
+    "ipykernel>=6.4.1",
+    "jupyter-client>=6.1.12",
+    "jupyter-core>=4.9.1",
+    "nbconvert>=6.3.0",
+    "notebook>=6.4.5",
+    "ipywidgets>=7.6.5",
+    "jupyterlab>=3.2.4",
+    "jupyterlab-pygments>=0.1.2",
+    "jupyterlab-server>=2.8.2",
+    "jupyterlab-widgets>=1.0.2",
+    "widgetsnbextension>=3.5.2",
+    "nbdime>=3.1.1",
+    "jupyter-packaging>=0.11.1",
+    "jupyter-server>=1.12.1",
+]
+test = [
+    "pytest>=6.0.0",
+    "pytest-cov>=2.8.0",
+    "pytest-mock>=3.3.1",
+    "pytest-xdist>=2.1.0",
+    "pytest-timeout>=1.4.2",
+    "coverage>=5.3",
+    "codecov>=2.1.11",
+]
+docs = [
+    "sphinx>=4.2.0",
+    "sphinx-rtd-theme>=1.0.0",
+    "sphinx-autodoc-typehints>=1.12.0",
+    "sphinx-copybutton>=0.4.0",
+    "sphinx-autobuild>=2021.3.14",
+    "myst-parser>=0.15.2",
+    "sphinxcontrib-mermaid>=0.7.1",
+]
+
+[project.scripts]
+titanic-eda = "analysis:run_analysis"
+
+[project.urls]
+Homepage = "https://github.com/rskworld/titanic-eda"
+Documentation = "https://github.com/rskworld/titanic-eda#readme"
+Issues = "https://github.com/rskworld/titanic-eda/issues"
+Source = "https://github.com/rskworld/titanic-eda"
+
+[tool.black]
+line-length = 88
+target-version = ['py37']
+include = '\.pyi?$'
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+ensure_newline_before_comments = true
+line_length = 88
+
+[tool.mypy]
+python_version = "3.7"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_return_any = true
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=src --cov-report=term-missing --strict-markers"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::UserWarning",
+    "ignore::FutureWarning",
+]
+
+[coverage:run]
+source = ["src"]
+omit = [
+    "*/__init__.py",
+    "*/tests/*",
+]
+
+[coverage:report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "pass",
+    "raise ImportError",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py37"
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "C",  # flake8-comprehensions
+    "B",  # flake8-bugbear
+]
+ignore = [
+    "E203",  # whitespace before ':' (conflicts with black)
+    "E266",  # too many leading '#' for block comment
+    "E501",  # line too long (handled by black)
+    "W503",  # line break before binary operator (conflicts with black)
+]
+
+[tool.ruff.isort]
+known-first-party = ["titanic_eda"]
+
+[flake8]
+max-line-length = 88
+extend-ignore = "E203, E266, E501, W503"
+exclude = ".git,__pycache__,build,dist,.eggs,venv,env,.venv,.mypy_cache,.pytest_cache"
+per-file-ignores = """
+    # Allow imports not at top of file in __init__.py
+    __init__.py: F401
+    # Allow wildcard imports in tests
+    tests/*.py: F403,F405
+"""
